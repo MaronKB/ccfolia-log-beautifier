@@ -12,7 +12,7 @@ export default function Preview({file, getters, setters, pageControl, getData, r
     getData: () => void,
     getChat: () => void,
     reset: () => void,
-    createChatMessages: (start?: number, end?: number) => JSX.Element[] | undefined,
+    createChatMessages: ({start, end, isExporting}: {start?: number, end?: number, isExporting?: boolean}) => JSX.Element[] | undefined,
     createPreview: () => JSX.Element[] | undefined
 }) {
     const {style} = getters;

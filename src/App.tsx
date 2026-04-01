@@ -192,7 +192,7 @@ function App() {
         }
     }, [actors, getActorImage]);
 
-    const createChatMessages = useCallback((start: number = 0, end: number = (chats?.length ?? 1) - 1) => {
+    const createChatMessages = useCallback(({start = 0, end = (chats?.length ?? 1) - 1, isExporting = false} : {start?: number, end?: number, isExporting?: boolean}) => {
         if (!chats) return;
         return chats.slice(start, end).map((chat: Chat, idx: number) => {
             const headerIsDisabled = disableNoNameHeader && (chat.actor.slice(0, 1) === " " || chat.actor === "　") || (chat.actor === "system");
@@ -205,11 +205,11 @@ function App() {
                         <>
                             <span className="channel">{chat.channel}</span>
                             <label className="avatar">
-                                <input type={"file"} onChange={(e) => getImageUrl(e, chat.actor)}/>
+                                {!isExporting && <input type={"file"} onChange={(e) => getImageUrl(e, chat.actor)}/>}
                                 <img src={avatarSrc} alt={chat.actor} onError={(e) => {
                                     e.currentTarget.src = userIcon;
                                 }}/>
-                                <span><FontAwesomeIcon icon={faUserPen}/></span>
+                                {!isExporting && <span><FontAwesomeIcon icon={faUserPen}/></span>}
                             </label>
                         </>
                     )}
@@ -223,11 +223,11 @@ function App() {
                         {style === Style.MRKB && (
                             <div className="header">
                                 <label className="avatar">
-                                    <input type={"file"} onChange={(e) => getImageUrl(e, chat.actor)}/>
+                                    {!isExporting && <input type={"file"} onChange={(e) => getImageUrl(e, chat.actor)}/>}
                                     <img src={avatarSrc} alt={chat.actor} onError={(e) => {
                                         e.currentTarget.src = userIcon;
                                     }}/>
-                                    <span><FontAwesomeIcon icon={faUserPen}/></span>
+                                    {!isExporting && <span><FontAwesomeIcon icon={faUserPen}/></span>}
                                 </label>
                                 <span className="actor">
                                 {chat.actor}
@@ -249,7 +249,7 @@ function App() {
     }, [actors, chats, disableNoNameHeader, getImageUrl, style]);
 
     const createPreview = useCallback(() => {
-        return createChatMessages((page - 1) * CHAT_SIZE, page * CHAT_SIZE);
+        return createChatMessages({start: (page - 1) * CHAT_SIZE, end: page * CHAT_SIZE});
     }, [createChatMessages, page]);
 
     const pageControl = (dir: boolean) => {
@@ -378,8 +378,9 @@ function App() {
                 reset={doReset}
                 setIsPrinting={setIsPrinting}
                 triggerLoading={triggerLoading}
+                createChatMessages={createChatMessages}
             />
-            {isPrinting && <div id="print" className={styles.print + " chats " + style}>{createChatMessages()}</div>}
+            {isPrinting && <div id="print" className={styles.print + " chats " + style}>{createChatMessages({})}</div>}
             <div id="loading" className={styles.loading}>
                 <div className={styles.spinner}>
                     <div className={styles.bounce1}/>
