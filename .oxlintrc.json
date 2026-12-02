@@ -1,0 +1,62 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": ["react", "react-hooks", "typescript", "import"],
+	"jsPlugins": ["./scripts/lint/oxlint-tailwindcss-plugin.mjs"],
+	"categories": {
+		"correctness": "error",
+		"perf": "warn",
+		"suspicious": "warn",
+		"restriction": "off",
+		"nursery": "off"
+	},
+	"rules": {
+		"eslint/no-unused-vars": "error",
+		"react/jsx-no-target-blank": "error",
+		"react/react-in-jsx-scope": "off",
+		"react/only-export-components": [
+			"warn",
+			{
+				"allowExportNames": ["Route"],
+				"customHOCs": ["createFileRoute", "createRootRoute", "createLazyFileRoute"]
+			}
+		],
+		"react-hooks/rules-of-hooks": "error",
+		"react-hooks/exhaustive-deps": "warn",
+		"eslint/eqeqeq": ["error", "always"],
+		"eslint/no-console": [
+			"warn",
+			{
+				"allow": ["warn", "error"]
+			}
+		],
+		"eslint/no-debugger": "error",
+		"eslint/no-underscore-dangle": [
+			"warn",
+			{
+				"allow": ["_id", "_retry", "_count", "_all", "_sum"]
+			}
+		],
+		"typescript/no-explicit-any": "warn",
+		"typescript/no-unused-vars": "error",
+		"typescript/no-extraneous-class": [
+			"warn",
+			{
+				"allowWithDecorator": true
+			}
+		],
+		"import/no-unassigned-import": [
+			"warn",
+			{
+				"allow": ["**/*.css", "reflect-metadata", "**/polyfills"]
+			}
+		],
+		"tailwindcss/prefer-scale-token": "warn"
+	},
+	"env": {
+		"browser": true,
+		"es2022": true,
+		"node": true
+	},
+	"overrides": [],
+	"ignorePatterns": ["public", "vite.config.ts", "**/routeTree.gen.ts"]
+}

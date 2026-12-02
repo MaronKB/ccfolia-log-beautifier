@@ -1,0 +1,36 @@
+{
+	"printWidth": 100,
+	"tabWidth": 4,
+	"useTabs": true,
+	"semi": true,
+	"singleQuote": true,
+	"jsxSingleQuote": true,
+	"trailingComma": "all",
+	"bracketSpacing": true,
+	"arrowParens": "avoid",
+	"endOfLine": "lf",
+	"sortPackageJson": false,
+	"sortImports": true,
+	"sortTailwindcss": {
+		"enabled": true,
+		"functions": ["clsx", "cn"]
+	},
+	"ignorePatterns": ["**/vendor/**", "**/routeTree.gen.ts", "**/drizzle/**"],
+	"overrides": [
+		{
+			"files": ["**/*.{css,pcss,scss}"],
+			"options": {
+				"parser": "css"
+			}
+		},
+		{
+			"files": ["*.json", ".*"],
+			"options": {
+				"singleQuote": false,
+				"semi": false,
+				"tabWidth": 4,
+				"useTabs": true
+			}
+		}
+	]
+}
