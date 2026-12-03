@@ -1,20 +1,46 @@
+import type { ReactNode } from 'react';
+import { flushSync } from 'react-dom';
+import { createRoot } from 'react-dom/client';
+
 import { LOG_SKIN_PAPER } from '../config/log-skins';
 import { PDF_MAX_HEIGHT, type PdfRatio, type PdfWidth } from '../config/pdf-page';
 import type { LogSkin } from '../model/types';
 
 import skinCss from '../ui/log-skins.css?raw';
 
+const FONT_CSS =
+	'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
+
 const baseName = (fileName: string) => fileName.replace(/\.[^/.]+$/, '');
 
-/** Downloads the rendered log as a standalone HTML file with the skin styles inlined. */
-export function downloadLogHtml(fileName: string, markup: string): void {
-	const html = `<!doctype html><html lang="ko"><head><meta charset="UTF-8"><title>${baseName(fileName)}</title><style>body{margin:0}${skinCss}</style></head><body>${markup}</body></html>`;
+const HTML_ENTITIES: Record<string, string> = {
+	'&': '&amp;',
+	'<': '&lt;',
+	'>': '&gt;',
+	'"': '&quot;',
+};
+const escapeHtml = (text: string) => text.replace(/[&<>"]/g, char => HTML_ENTITIES[char]);
+
+// React 문서가 브라우저에서 renderToStaticMarkup 대신 권하는 방식이다. react-dom/server를 번들에 넣지 않는다.
+function renderToHtml(node: ReactNode): string {
+	const container = document.createElement('div');
+	const root = createRoot(container);
+	flushSync(() => root.render(node));
+	const html = container.innerHTML;
+	root.unmount();
+	return html;
+}
+
+/** Downloads the log as a standalone HTML file with the skin styles inlined. */
+export function downloadLogHtml(fileName: string, log: ReactNode): void {
+	const title = escapeHtml(baseName(fileName));
+	const html = `<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><link rel="stylesheet" href="${FONT_CSS}"><style>body{margin:0}${skinCss}</style></head><body>${renderToHtml(log)}</body></html>`;
 	const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
 	const link = document.createElement('a');
 	link.href = url;
 	link.download = `${baseName(fileName)}.html`;
 	link.click();
-	URL.revokeObjectURL(url);
+	setTimeout(() => URL.revokeObjectURL(url));
 }
 
 /**

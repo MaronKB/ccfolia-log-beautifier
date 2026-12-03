@@ -1,19 +1,12 @@
 /* 내보낸 HTML에 그대로 들어가는 로그 스킨. 각 서비스의 채팅 모양을 흉내 내므로 색을 직접 쓴다.
-   바탕색은 ListLogMessage가 --log-paper로 넣는다. */
-@font-face {
-	font-family: 'Pretendard-Regular';
-	src: url('https://fastly.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Regular.woff')
-		format('woff');
-	font-weight: 400;
-	font-style: normal;
-}
-
+   바탕색은 목록이 --log-paper로, 고른 이름·글자색은 메시지가 --chat-color로 넣는다.
+   글꼴은 앱이 Pretendard를 싣고, 내보낸 HTML은 CDN 스타일시트를 링크한다. */
 .chats {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	padding: 0 15px;
-	font-family: 'Pretendard-Regular', sans-serif;
+	font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
 	background: var(--log-paper);
 }
 .chats .chat {
@@ -80,11 +73,46 @@
 .chats .actor {
 	font-weight: bold;
 }
+.chats .text {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.chats .dice {
+	margin-left: 2px;
+	font-weight: bold;
+}
+.chats .dice.critical {
+	color: #f2b705;
+}
+.chats .dice.success {
+	color: #4aa3ff;
+}
+.chats .dice.failure {
+	color: #ef6b73;
+}
+.chats .dice.fumble {
+	color: #d63a3a;
+}
+.chats .status-actor {
+	font-weight: bold;
+}
+.chats .delta {
+	margin-left: 4px;
+	font-size: 0.9em;
+	font-style: normal;
+}
+.chats .delta.up {
+	color: #3fb37f;
+}
+.chats .delta.down {
+	color: #ef6b73;
+}
 
 .chats.roll20 {
 	color: #000;
 }
 .chats.roll20 .chat {
+	background: rgb(from var(--chat-color, transparent) r g b / 0.05);
 	gap: 5px;
 	font-size: 14px;
 	padding: 4px 20px 4px 10px;
@@ -114,6 +142,22 @@
 }
 .chats.roll20 .actor::after {
 	content: ':';
+}
+.chats.roll20 .dice.critical {
+	color: #b07d00;
+}
+.chats.roll20 .dice.success {
+	color: #1f6fc4;
+}
+.chats.roll20 .dice.failure,
+.chats.roll20 .delta.down {
+	color: #c8323c;
+}
+.chats.roll20 .dice.fumble {
+	color: #9b1c1c;
+}
+.chats.roll20 .delta.up {
+	color: #1e8a5a;
 }
 
 .chats.ccfolia {
@@ -157,6 +201,7 @@
 	margin: 0;
 }
 .chats.ccfolia .actor {
+	color: var(--chat-color, #fff);
 	width: 100%;
 	margin: 0 0 3px;
 }
@@ -184,6 +229,9 @@
 	width: fit-content;
 	height: 12px;
 	background: transparent;
+}
+.chats.mrkb .actor {
+	color: var(--chat-color, #fff);
 }
 .chats.mrkb .line {
 	font-size: 14px;

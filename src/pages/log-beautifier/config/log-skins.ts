@@ -16,5 +16,3 @@ export const LOG_SKIN_PAPER: Record<LogSkin, string> = {
 	roll20: '#e3e3e3',
 	mrkb: '#1a1a1a',
 };
-
-export const LOG_PAGE_SIZE = 30;

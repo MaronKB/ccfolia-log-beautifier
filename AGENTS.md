@@ -14,10 +14,12 @@ kit 앱 공통 함정은 `../kit/docs/rules/apps.md`.
 src/
   app/                      진입 레이아웃(머리글·사용법·바닥글), 전역 스타일
   pages/log-beautifier/     화면 하나
-    model/   로그 파싱(parse-ccfolia-log), 불러온 로그(log-store), 화면 설정(options-store, localStorage)
-    lib/     초상 결정(actor-avatar), HTML 내려받기·인쇄(export-log)
+    model/   로그 파싱(parse-ccfolia-log), 판정·상태 변화 줄(log-line), 작업(log-store: IndexedDB 보존·되돌리기),
+             등장인물 설정 파일(actor-preset), 화면 설정(options-store, localStorage)
+    lib/     초상(actor-avatar: 결정·축소·identicon), 목록 스타일(log-list-style), HTML 내려받기·인쇄(export-log)
     config/  스킨 목록·바탕색, PDF 폭·비율
-    ui/      log-skins.css(내보낸 HTML에 그대로 들어가는 스킨), ListLogMessage(미리보기·인쇄·내보내기가 같이 씀)
+    ui/      log-skins.css(내보낸 HTML에 그대로 들어가는 스킨), ListLogMessage(인쇄·내보내기 전체 목록),
+             PreviewLog(가상 목록·메시지 편집), shared/ItemLogMessage(둘이 같이 쓰는 메시지 묶음)
   shared/assets/            스킨 아이콘, 기본 초상
 ```
 
@@ -32,8 +34,15 @@ src/
 ## 알아 둘 것
 
 - 내보낸 HTML은 앱 없이 열린다. 스킨 CSS는 `?raw`로 넣고, 초상은 목록 머리의 CSS 변수(`--avatar-n`)에 캐릭터당 한 번만
-  데이터 URL로 두며 메시지는 `var(--avatar-n)`만 가리킨다. 기본 초상도 `?inline`으로 넣는다.
+  데이터 URL로 두며 메시지는 `var(--avatar-n)`만 가리킨다. 기본 초상도 `?inline`, 자동 아바타도 minidenticons SVG로 넣는다.
+  글꼴만 Pretendard CDN 스타일시트를 링크한다.
+- HTML은 `react-dom/server` 대신 떨어진 div에 `createRoot` + `flushSync`로 그려 `innerHTML`을 쓴다(서버 렌더러 약 500KB를
+  번들에서 뺐다).
+- 고른 초상은 짧은 변 160px webp로 줄여 둔다(GIF는 원본).
+- 코코포리아 로그의 줄바꿈은 본문 `<span>` 안 `<br>`이다. `textContent`로 읽으면 사라진다. 샘플은
+  `../mrkb-domains/.samples/ccfolia/`.
+- 작업(로그·등장인물·탭·편집)은 IndexedDB `ccfolia-log-work`에 남고, 되돌리기 기록은 메모리에만 있다.
 - PDF는 `flushSync`로 인쇄 전용 목록을 그린 뒤 `@page` 크기를 넣고 `window.print()`한다. 크롬 인쇄 페이지 높이 한도가
   14,400px라 "최대"는 그 값이다.
 - 스킨 색은 각 서비스 모양을 흉내 내므로 디자인 토큰이 아니라 `log-skins.css`·`config/log-skins.ts`에 직접 쓴다.
-- 파일은 서버로 보내지 않는다. 자동 아바타만 gravatar identicon을 불러온다.
+- 파일은 서버로 보내지 않는다. 외부 요청은 내보낸 HTML의 글꼴뿐이다.

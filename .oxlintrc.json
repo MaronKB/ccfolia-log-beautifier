@@ -21,6 +21,7 @@
 			}
 		],
 		"react-hooks/rules-of-hooks": "error",
+		"react/no-unstable-nested-components": ["warn", { "allowAsProps": true }],
 		"react-hooks/exhaustive-deps": "warn",
 		"eslint/eqeqeq": ["error", "always"],
 		"eslint/no-console": [
