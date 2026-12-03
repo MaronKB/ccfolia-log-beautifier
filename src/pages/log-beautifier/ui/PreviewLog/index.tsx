@@ -1,16 +1,9 @@
-import {
-	cn,
-	ListVirtual,
-	type ListVirtualListProps,
-	Tabs,
-	TabsList,
-	TabsTrigger,
-	toast,
-} from '@kit/ui';
+import { cn, ListVirtual, type ListVirtualListProps, toast } from '@kit/ui';
 import { type CSSProperties, forwardRef, useMemo } from 'react';
 
-import { LOG_SKINS } from '../../config/log-skins';
+import { LOG_SKIN_PAPER } from '../../config/log-skins';
 import { readPortrait } from '../../lib/actor-avatar';
+import { baseName } from '../../lib/export-log';
 import { createLogListStyle } from '../../lib/log-list-style';
 import { createActorMap, isNarration } from '../../model/log-chat';
 import { useLogStore } from '../../model/log-store';
@@ -22,7 +15,7 @@ import ToolsLogChat from './ToolsLogChat';
 
 import '../log-skins.css';
 
-type PreviewContext = { skin: LogSkin; style: CSSProperties };
+type PreviewContext = { skin: LogSkin; style: CSSProperties; title: string };
 
 // react-virtuoso가 항목을 감싸는 div에 넣으므로, 항목 바깥 여백이 측정에서 빠지지 않게 flow-root로 둔다.
 const ListPreviewChats = forwardRef<
@@ -39,10 +32,17 @@ const ListPreviewChats = forwardRef<
 	</div>
 ));
 
-/** The whole log in a virtual list with the skin picker; portraits and messages are editable here. */
+// 종이 스킨의 제목은 목록 안 .log-title이 그리므로, 가상 목록 머리에 같은 마크업을 둔다.
+const HeaderPreviewTitle = ({ context }: { context?: PreviewContext }) => (
+	<div className={cn('chats', context?.skin)} style={context?.style}>
+		<div className={cn('log-title')}>{context?.title}</div>
+	</div>
+);
+
+/** The whole log in a virtual list; portraits and messages are editable here. */
 const PreviewLog = () => {
 	const { chats, actors, skin } = useVisibleLog();
-	const setSkin = useLogStore(state => state.setSkin);
+	const fileName = useLogStore(state => state.fileName) ?? 'log';
 	const updateActor = useLogStore(state => state.updateActor);
 	const { isIdenticonAvatar, isNamelessNarration } = useOptionsStore();
 
@@ -51,39 +51,26 @@ const PreviewLog = () => {
 		() => createLogListStyle(skin, actors, isIdenticonAvatar),
 		[skin, actors, isIdenticonAvatar],
 	);
-	const context = useMemo(() => ({ skin, style }), [skin, style]);
+	const context = useMemo(
+		() => ({ skin, style, title: baseName(fileName) }),
+		[skin, style, fileName],
+	);
 
 	return (
-		<section
-			className={cn(
-				'bg-surface flex min-h-0 w-full max-w-3xl flex-1 flex-col overflow-hidden rounded-xl border',
-			)}
+		<div
+			className={cn('min-h-0 flex-1 overflow-hidden rounded-xl border')}
+			// 스킨 바탕색이라 토큰이 아니다. 목록이 짧을 때 남는 자리도 같은 색으로 채운다.
+			style={{ background: LOG_SKIN_PAPER[skin] }}
 		>
-			<div className={cn('flex items-center justify-between gap-2 border-b px-3 py-2')}>
-				<Tabs value={skin} onValueChange={value => setSkin(value as LogSkin)}>
-					<TabsList>
-						{LOG_SKINS.map(option => (
-							<TabsTrigger key={option.value} value={option.value}>
-								<img src={option.icon} alt='' className={cn('size-4 rounded-sm')} />
-								{option.label}
-							</TabsTrigger>
-						))}
-					</TabsList>
-				</Tabs>
-				<span className={cn('text-foreground-muted text-sm tabular-nums')}>
-					{chats.length.toLocaleString()}개
-				</span>
-			</div>
 			<ListVirtual<LogChat, PreviewContext>
-				className={cn('min-h-0 flex-1')}
+				className={cn('h-full')}
 				data={chats}
 				context={context}
-				components={{ List: ListPreviewChats }}
+				components={{ List: ListPreviewChats, Header: HeaderPreviewTitle }}
 				computeItemKey={(_, chat) => chat.id}
 				itemContent={(_, chat) => (
 					<ItemLogMessage
 						chat={chat}
-						skin={skin}
 						actor={actorMap.get(chat.actor)}
 						avatar={avatarOf(chat.actor)}
 						isNarration={isNarration(chat, isNamelessNarration)}
@@ -96,7 +83,7 @@ const PreviewLog = () => {
 					/>
 				)}
 			/>
-		</section>
+		</div>
 	);
 };
 

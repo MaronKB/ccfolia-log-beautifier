@@ -1,4 +1,4 @@
-export type LogSkin = 'ccfolia' | 'roll20' | 'mrkb';
+export type LogSkin = 'ccfolia' | 'roll20' | 'mrkb' | 'paper' | 'bubble';
 
 export interface LogChat {
 	id: number;

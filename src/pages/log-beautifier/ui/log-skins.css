@@ -1,19 +1,21 @@
-/* 내보낸 HTML에 그대로 들어가는 로그 스킨. 각 서비스의 채팅 모양을 흉내 내므로 색을 직접 쓴다.
-   바탕색은 목록이 --log-paper로, 고른 이름·글자색은 메시지가 --chat-color로 넣는다.
-   글꼴은 앱이 Pretendard를 싣고, 내보낸 HTML은 CDN 스타일시트를 링크한다. */
+/* 내보낸 HTML에 그대로 들어가는 로그 스킨. CCFOLIA·Roll20은 각 서비스의 채팅 모양을 흉내 내고, 나머지는 자체 디자인이다.
+   내보낸 파일에는 디자인 토큰이 없으므로 색을 직접 쓴다. 바탕색은 목록이 --log-paper로, 고른 이름·글자색은 메시지가
+   --chat-color로 넣는다. 글꼴은 앱이 싣고, 내보낸 HTML은 CDN 스타일시트를 링크한다. */
+
+/* 공통 */
 .chats {
 	display: flex;
 	flex-direction: column;
-	align-items: center;
-	padding: 0 15px;
 	font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
 	background: var(--log-paper);
 }
+.chats .log-title {
+	display: none;
+}
 .chats .chat {
 	position: relative;
-	width: 100%;
 	display: flex;
-	padding: 0 10px;
+	width: 100%;
 	box-sizing: border-box;
 }
 .chats .chat.desc {
@@ -21,21 +23,9 @@
 	font-style: italic;
 	text-align: center;
 }
-.chats .channel {
-	flex: none;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	font-size: 8px;
-	font-weight: bold;
-	text-transform: uppercase;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	color: #fff;
-	background: #1a1a1a;
-	border-radius: 1px;
-	z-index: 2;
+.chats .channel,
+.chats .tag {
+	display: none;
 }
 .chats .avatar {
 	position: relative;
@@ -67,10 +57,14 @@
 .chats label.avatar:hover .avatar-edit {
 	opacity: 1;
 }
-.chats .line {
+.chats .body {
 	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
 }
-.chats .actor {
+.chats .actor,
+.chats .status-actor {
 	font-weight: bold;
 }
 .chats .text {
@@ -93,13 +87,11 @@
 .chats .dice.fumble {
 	color: #d63a3a;
 }
-.chats .status-actor {
-	font-weight: bold;
-}
 .chats .delta {
-	margin-left: 4px;
+	margin-left: 6px;
 	font-size: 0.9em;
 	font-style: normal;
+	font-weight: bold;
 }
 .chats .delta.up {
 	color: #3fb37f;
@@ -108,40 +100,119 @@
 	color: #ef6b73;
 }
 
+/* CCFOLIA */
+.chats.ccfolia {
+	color: #fff;
+	padding: 0 15px;
+}
+.chats.ccfolia .chat {
+	gap: 16px;
+	font-size: 14px;
+	line-height: 21px;
+	padding: 8px 16px;
+	border-bottom: 1px solid;
+	border-image: linear-gradient(
+			90deg,
+			transparent 30px,
+			#fff2 30px calc(100% - 30px),
+			transparent calc(100% - 30px)
+		)
+		1;
+}
+.chats.ccfolia .chat.desc {
+	color: #999;
+}
+.chats.ccfolia .channel {
+	position: absolute;
+	top: 0;
+	left: 5px;
+	z-index: 2;
+	height: 14px;
+	padding: 0 4px;
+	display: flex;
+	align-items: center;
+	font-size: 8px;
+	font-weight: bold;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: #fff;
+	background: #1a1a1a;
+	border-radius: 1px;
+}
+.chats.ccfolia .avatar {
+	width: 40px;
+	height: 40px;
+	border-radius: 3px;
+}
+.chats.ccfolia .head {
+	margin: 0 0 3px;
+}
+.chats.ccfolia .actor {
+	color: var(--chat-color, #fff);
+}
+.chats.ccfolia .line {
+	margin: 0 0 4px;
+}
+.chats.ccfolia .line:last-child {
+	margin: 0;
+}
+
+/* Roll20 */
 .chats.roll20 {
 	color: #000;
+	padding: 0 15px;
 }
 .chats.roll20 .chat {
-	background: rgb(from var(--chat-color, transparent) r g b / 0.05);
 	gap: 5px;
 	font-size: 14px;
+	line-height: 18px;
 	padding: 4px 20px 4px 10px;
 	border-width: 1px 0;
 	border-style: solid;
 	border-color: #0001;
+	background: rgb(from var(--chat-color, transparent) r g b / 0.05);
 }
 .chats.roll20 .chat.desc {
 	color: #666;
 }
 .chats.roll20 .channel {
+	flex: none;
 	width: 14px;
 	height: 28px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	overflow: hidden;
 	writing-mode: vertical-lr;
+	font-size: 8px;
+	font-weight: bold;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: #fff;
+	background: #1a1a1a;
+	border-radius: 1px;
 }
 .chats.roll20 .avatar {
 	width: 28px;
 	height: 28px;
 	border-radius: 2px;
 }
-.chats.roll20 .line {
-	line-height: 18px;
+.chats.roll20 .body {
+	display: block;
 	margin: 4px 0;
 }
-.chats.roll20 .actor {
-	margin: 0 4px 0 0;
+.chats.roll20 .head {
+	display: inline;
+	margin-right: 4px;
 }
 .chats.roll20 .actor::after {
 	content: ':';
+}
+.chats.roll20 .head + .line {
+	display: inline;
+}
+.chats.roll20 .line + .line {
+	margin-top: 4px;
 }
 .chats.roll20 .dice.critical {
 	color: #b07d00;
@@ -160,86 +231,285 @@
 	color: #1e8a5a;
 }
 
-.chats.ccfolia {
-	color: #fff;
-}
-.chats.ccfolia .chat {
-	gap: 16px;
-	font-size: 14px;
-	padding: 8px 16px;
-	border-bottom: 1px solid;
-	border-image: linear-gradient(
-			90deg,
-			transparent 30px,
-			#fff2 30px calc(100% - 30px),
-			transparent calc(100% - 30px)
-		)
-		1;
-}
-.chats.ccfolia .chat.desc {
-	color: #999;
-}
-.chats.ccfolia .channel {
-	position: absolute;
-	top: 0;
-	left: 5px;
-	height: 14px;
-	padding: 0 4px;
-}
-.chats.ccfolia .avatar {
-	width: 40px;
-	height: 40px;
-	border-radius: 3px;
-}
-.chats.ccfolia .line {
-	display: flex;
-	flex-direction: column;
-	line-height: 21px;
-	margin: 0 0 4px;
-}
-.chats.ccfolia .line:last-child {
-	margin: 0;
-}
-.chats.ccfolia .actor {
-	color: var(--chat-color, #fff);
-	width: 100%;
-	margin: 0 0 3px;
-}
-
+/* MRKB */
 .chats.mrkb {
-	color: #fff;
-	padding: 5px 10px;
+	color: #e9eaee;
+	padding: 24px 32px;
+	gap: 18px;
 }
 .chats.mrkb .chat {
-	flex-direction: column;
-	padding: 0 5px;
-	margin: 4px 0;
-}
-.chats.mrkb .header {
-	width: 100%;
-	height: 36px;
-	display: flex;
-	align-items: center;
-	gap: 0 5px;
-	font-size: 16px;
-	line-height: 20px;
-	margin: 5px 0;
-}
-.chats.mrkb .channel {
-	width: fit-content;
-	height: 12px;
-	background: transparent;
-}
-.chats.mrkb .actor {
-	color: var(--chat-color, #fff);
-}
-.chats.mrkb .line {
-	font-size: 14px;
-	line-height: 20px;
-	margin: 4px 0;
+	gap: 14px;
 }
 .chats.mrkb .avatar {
-	width: 36px;
-	height: 36px;
-	border-radius: 5px;
+	width: 44px;
+	height: 44px;
+	border-radius: 14px;
+	background-color: #4a5160;
+}
+.chats.mrkb .body {
+	gap: 6px;
+}
+.chats.mrkb .head {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	min-height: 22px;
+}
+.chats.mrkb .actor {
+	font-size: 15px;
+	color: var(--chat-color, #e9eaee);
+}
+.chats.mrkb .tag {
+	display: inline;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #6c6f7a;
+}
+.chats.mrkb .line {
+	font-size: 15px;
+	line-height: 24px;
+}
+.chats.mrkb .is-dice .text {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 6px 6px 12px;
+	border-radius: 12px;
+	font-size: 14px;
+	color: #c3c5cd;
+	background: rgb(255 255 255 / 0.05);
+}
+.chats.mrkb .dice {
+	margin: 0;
+	padding: 2px 10px;
+	border-radius: 8px;
+	color: #fff;
+	background: rgb(255 255 255 / 0.1);
+}
+.chats.mrkb .dice.critical {
+	color: #ffd24d;
+	background: rgb(242 183 5 / 0.15);
+}
+.chats.mrkb .dice.success {
+	color: #7cc4ff;
+	background: rgb(74 163 255 / 0.15);
+}
+.chats.mrkb .dice.failure {
+	color: #ff9aa1;
+	background: rgb(239 107 115 / 0.15);
+}
+.chats.mrkb .dice.fumble {
+	color: #ff8080;
+	background: rgb(214 58 58 / 0.25);
+}
+.chats.mrkb .desc {
+	color: #a2a5b0;
+}
+.chats.mrkb .desc .is-text {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+.chats.mrkb .desc .is-text::before,
+.chats.mrkb .desc .is-text::after {
+	content: '';
+	flex: 1;
+	min-width: 24px;
+	height: 1px;
+	background: rgb(255 255 255 / 0.09);
+}
+.chats.mrkb .desc .is-status .text {
+	display: inline-block;
+	padding: 4px 12px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-style: normal;
+	color: #c3c5cd;
+	background: rgb(255 255 255 / 0.05);
+}
+.chats.mrkb .delta.up {
+	color: #7ee0ae;
+}
+.chats.mrkb .delta.down {
+	color: #ff9aa1;
+}
+
+/* 종이 */
+.chats.paper {
+	color: #2f2a22;
+	font-family: 'Noto Serif KR', serif;
+	padding: 48px 56px;
+	gap: 16px;
+}
+.chats.paper .log-title {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	padding-bottom: 18px;
+	margin-bottom: 6px;
+	border-bottom: 1px solid #d9cfbd;
+	font-size: 22px;
+	font-weight: bold;
+}
+.chats.paper .log-title::before {
+	content: 'SESSION LOG';
+	font-size: 11px;
+	font-weight: normal;
+	letter-spacing: 0.3em;
+	color: #8a7d68;
+}
+.chats.paper .avatar {
+	display: none;
+}
+.chats.paper .body {
+	display: grid;
+	grid-template-columns: 120px minmax(0, 1fr);
+	column-gap: 16px;
+}
+.chats.paper .head {
+	grid-column: 1;
+	grid-row: 1 / span 64;
+	text-align: right;
+	font-size: 13px;
+	line-height: 27px;
+	letter-spacing: 0.02em;
+}
+.chats.paper .actor {
+	color: color-mix(in oklab, var(--chat-color, #2f2a22) 70%, #000);
+}
+.chats.paper .line {
+	grid-column: 2;
+	font-size: 15px;
+	line-height: 27px;
+}
+.chats.paper .is-dice {
+	font-size: 13px;
+	color: #6b6052;
+}
+.chats.paper .dice {
+	margin-left: 6px;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.chats.paper .dice.critical {
+	color: #a5690b;
+}
+.chats.paper .dice.success {
+	color: #2b5f8f;
+}
+.chats.paper .dice.failure,
+.chats.paper .delta.down {
+	color: #a3363a;
+}
+.chats.paper .dice.fumble {
+	color: #7d1d1d;
+}
+.chats.paper .delta.up {
+	color: #2f7a4f;
+}
+.chats.paper .desc .body {
+	display: block;
+	padding: 6px 64px;
+	color: #5c5244;
+	font-size: 15px;
+	line-height: 28px;
+}
+.chats.paper .desc .is-status {
+	padding-left: 72px;
+	text-align: left;
+	font-size: 12px;
+	font-style: normal;
+	letter-spacing: 0.04em;
+	color: #8a7d68;
+}
+.chats.paper .desc .is-status::before {
+	content: '— ';
+}
+
+/* 메신저 */
+.chats.bubble {
+	color: #1d2026;
+	padding: 24px 28px;
+	gap: 14px;
+}
+.chats.bubble .chat {
+	gap: 10px;
+}
+.chats.bubble .avatar {
+	width: 40px;
+	height: 40px;
+	border-radius: 999px;
+	background-color: #5b6472;
+}
+.chats.bubble .body {
+	align-items: flex-start;
+	gap: 4px;
+}
+.chats.bubble .actor {
+	font-size: 13px;
+	font-weight: 600;
+	color: color-mix(in oklab, var(--chat-color, #4a505c) 65%, #000);
+}
+.chats.bubble .line {
+	max-width: 80%;
+	padding: 9px 14px;
+	border-radius: 4px 18px 18px 18px;
+	font-size: 15px;
+	line-height: 23px;
+	background: #fff;
+	box-shadow: 0 1px 1px rgb(0 0 0 / 0.05);
+}
+.chats.bubble .roll {
+	color: #4a505c;
+	font-size: 14px;
+}
+.chats.bubble .dice {
+	margin-left: 8px;
+	padding: 1px 8px;
+	border-radius: 8px;
+	color: #1d2026;
+	background: #eef0f3;
+}
+.chats.bubble .dice.critical {
+	color: #7a5200;
+	background: #ffe9b0;
+}
+.chats.bubble .dice.success {
+	color: #1d4fb8;
+	background: #dbe8ff;
+}
+.chats.bubble .dice.failure {
+	color: #a3262d;
+	background: #ffe0e1;
+}
+.chats.bubble .dice.fumble {
+	color: #fff;
+	background: #a3262d;
+}
+.chats.bubble .desc .body {
+	align-items: center;
+}
+.chats.bubble .desc .line {
+	max-width: 70%;
+	border-radius: 16px;
+	font-size: 14px;
+	line-height: 22px;
+	font-style: normal;
+	color: #4a505c;
+	background: #dfe3e9;
+	box-shadow: none;
+}
+.chats.bubble .desc .is-status {
+	padding: 3px 12px;
+	border-radius: 999px;
+	font-size: 12px;
+}
+.chats.bubble .delta.up {
+	color: #1e7a4f;
+}
+.chats.bubble .delta.down {
+	color: #a3262d;
 }

@@ -18,8 +18,9 @@ src/
              등장인물 설정 파일(actor-preset), 화면 설정(options-store, localStorage)
     lib/     초상(actor-avatar: 결정·축소·identicon), 목록 스타일(log-list-style), HTML 내려받기·인쇄(export-log)
     config/  스킨 목록·바탕색, PDF 폭·비율
-    ui/      log-skins.css(내보낸 HTML에 그대로 들어가는 스킨), ListLogMessage(인쇄·내보내기 전체 목록),
-             PreviewLog(가상 목록·메시지 편집), shared/ItemLogMessage(둘이 같이 쓰는 메시지 묶음)
+    ui/      log-skins.css(내보낸 HTML에 그대로 들어가는 스킨 5종), ListLogMessage(인쇄·내보내기 전체 목록),
+             PanelLog(왼쪽 패널: 파일·스킨·탭·등장인물·옵션), ToolbarLog(되돌리기·내보내기),
+             PreviewLog(가상 목록·메시지 편집), shared/ItemLogMessage(모든 스킨이 같이 쓰는 메시지 마크업)
   shared/assets/            스킨 아이콘, 기본 초상
 ```
 
@@ -44,5 +45,8 @@ src/
 - 작업(로그·등장인물·탭·편집)은 IndexedDB `ccfolia-log-work`에 남고, 되돌리기 기록은 메모리에만 있다.
 - PDF는 `flushSync`로 인쇄 전용 목록을 그린 뒤 `@page` 크기를 넣고 `window.print()`한다. 크롬 인쇄 페이지 높이 한도가
   14,400px라 "최대"는 그 값이다.
-- 스킨 색은 각 서비스 모양을 흉내 내므로 디자인 토큰이 아니라 `log-skins.css`·`config/log-skins.ts`에 직접 쓴다.
+- 스킨 색은 내보낸 파일에 토큰이 없으므로 `log-skins.css`·`config/log-skins.ts`에 직접 쓴다. 메시지 마크업은 스킨과
+  무관하게 하나이고(`.channel`·`.avatar`·`.body > .head + .line.is-{text,dice,status}`), 배치는 CSS만 바꾼다.
+- 종이 스킨은 Noto Serif KR을 쓴다. 앱은 `@fontsource`로 싣고, 내보낸 HTML은 종이 스킨일 때만 Google Fonts를 링크한다.
+- 디자인 시안: https://claude.ai/artifact/YJMUZhHnqCs3Y7JgJqoseb (A 작업대 채택)
 - 파일은 서버로 보내지 않는다. 외부 요청은 내보낸 HTML의 글꼴뿐이다.

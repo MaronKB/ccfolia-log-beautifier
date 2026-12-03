@@ -22,14 +22,14 @@ const ModalLogPdf = ({ onPrint }: ModalLogPdfProps) => {
 
 	return (
 		<>
-			<Button variant='ghost' size='sm' onClick={() => setIsOpen(true)}>
+			<Button color='primary' size='sm' onClick={() => setIsOpen(true)}>
 				<Icon icon='file-text' />
-				PDF로 출력
+				PDF로 인쇄
 			</Button>
 			<Modal
 				open={isOpen}
 				onOpenChange={setIsOpen}
-				title='PDF로 출력'
+				title='PDF로 인쇄'
 				description='인쇄 창이 열리면 대상을 "PDF로 저장"으로 고르세요.'
 				size='md'
 				submitText='인쇄 창 열기'

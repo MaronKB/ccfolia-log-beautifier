@@ -3,14 +3,15 @@ import { useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import type { PdfRatio, PdfWidth } from '../config/pdf-page';
-import { printLog } from '../lib/export-log';
+import { baseName, printLog } from '../lib/export-log';
 import { useLogStore } from '../model/log-store';
 import { useOptionsStore } from '../model/options-store';
 import { useLogHydrated } from '../model/use-log-hydrated';
 import { useVisibleLog } from '../model/use-visible-log';
-import DropzoneLogFile from './DropzoneLogFile';
 import ListLogMessage from './ListLogMessage';
+import PanelLog from './PanelLog';
 import PreviewLog from './PreviewLog';
+import StartLogSkins from './StartLogSkins';
 import ToolbarLog from './ToolbarLog';
 
 /** Load a CCFOLIA log, restyle and edit it, and export it as HTML or PDF, all inside the browser. */
@@ -29,19 +30,20 @@ const PageLogBeautifier = () => {
 
 	if (!isHydrated) return null;
 
+	if (!fileName) {
+		return <StartLogSkins />;
+	}
+
 	return (
 		<>
-			<div className={cn('flex min-h-0 flex-1 flex-col items-center gap-3 p-4 print:hidden')}>
-				{fileName ? (
-					<>
-						<ToolbarLog onPrint={print} />
-						<PreviewLog />
-					</>
-				) : (
-					<div className={cn('flex flex-1 items-center')}>
-						<DropzoneLogFile />
-					</div>
-				)}
+			<div className={cn('flex min-h-0 flex-1 flex-col md:flex-row print:hidden')}>
+				<PanelLog />
+				<div
+					className={cn('flex min-h-0 min-w-0 flex-1 flex-col gap-3 p-4 md:px-6 md:pb-5')}
+				>
+					<ToolbarLog onPrint={print} />
+					<PreviewLog />
+				</div>
 			</div>
 			{isPrinting && (
 				<ListLogMessage
@@ -50,6 +52,7 @@ const PageLogBeautifier = () => {
 					skin={skin}
 					isIdenticonAvatar={isIdenticonAvatar}
 					isNamelessNarration={isNamelessNarration}
+					title={baseName(fileName)}
 					className={cn('hidden print:flex')}
 				/>
 			)}

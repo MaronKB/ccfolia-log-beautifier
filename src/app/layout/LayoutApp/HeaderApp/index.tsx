@@ -2,7 +2,6 @@ import { Icon } from '@kit/icons';
 import { Button, cn, useThemeStore } from '@kit/ui';
 import { useState } from 'react';
 
-import buyMeACoffeeIcon from '@/shared/assets/buy-me-a-coffee.png';
 import mrkbIcon from '@/shared/assets/mrkb.png';
 
 import ModalGuide from './ModalGuide';
@@ -14,13 +13,23 @@ const HeaderApp = () => {
 	return (
 		<header
 			className={cn(
-				'flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2 print:hidden',
+				'flex min-h-14 flex-wrap items-center justify-between gap-2 border-b px-5 py-2 print:hidden',
 			)}
 		>
-			<h1 className={cn('flex items-baseline gap-1.5 font-bold tracking-wide')}>
-				CCFOLIA{' '}
-				<span className={cn('text-foreground-muted font-normal')}>LOG BEAUTIFIER</span>
-			</h1>
+			<div className={cn('flex items-center gap-2.5')}>
+				<span
+					aria-hidden
+					className={cn(
+						'bg-primary text-primary-foreground flex size-7 items-center justify-center rounded-md text-xs font-extrabold',
+					)}
+				>
+					CL
+				</span>
+				<h1 className={cn('text-heading text-base font-bold tracking-wide')}>
+					CCFOLIA{' '}
+					<span className={cn('text-foreground-muted font-normal')}>Log Beautifier</span>
+				</h1>
+			</div>
 			<nav className={cn('flex items-center gap-1')}>
 				<Button variant='ghost' size='sm' onClick={() => setIsGuideOpen(true)}>
 					<Icon icon='info' />
@@ -38,7 +47,7 @@ const HeaderApp = () => {
 				</Button>
 				<Button asChild variant='ghost' size='sm'>
 					<a href='https://buymeacoffee.com/maronkb' target='_blank' rel='noreferrer'>
-						<img src={buyMeACoffeeIcon} alt='' className={cn('size-4')} />
+						<Icon icon='heart' />
 						후원
 					</a>
 				</Button>

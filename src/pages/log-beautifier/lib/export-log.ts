@@ -10,8 +10,10 @@ import skinCss from '../ui/log-skins.css?raw';
 
 const FONT_CSS =
 	'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
+const SERIF_FONT_CSS =
+	'https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap';
 
-const baseName = (fileName: string) => fileName.replace(/\.[^/.]+$/, '');
+export const baseName = (fileName: string) => fileName.replace(/\.[^/.]+$/, '');
 
 const HTML_ENTITIES: Record<string, string> = {
 	'&': '&amp;',
@@ -32,9 +34,12 @@ function renderToHtml(node: ReactNode): string {
 }
 
 /** Downloads the log as a standalone HTML file with the skin styles inlined. */
-export function downloadLogHtml(fileName: string, log: ReactNode): void {
+export function downloadLogHtml(fileName: string, skin: LogSkin, log: ReactNode): void {
 	const title = escapeHtml(baseName(fileName));
-	const html = `<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><link rel="stylesheet" href="${FONT_CSS}"><style>body{margin:0}${skinCss}</style></head><body>${renderToHtml(log)}</body></html>`;
+	const fonts = [FONT_CSS, ...(skin === 'paper' ? [SERIF_FONT_CSS] : [])]
+		.map(href => `<link rel="stylesheet" href="${escapeHtml(href)}">`)
+		.join('');
+	const html = `<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title>${fonts}<style>body{margin:0}${skinCss}</style></head><body>${renderToHtml(log)}</body></html>`;
 	const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
 	const link = document.createElement('a');
 	link.href = url;

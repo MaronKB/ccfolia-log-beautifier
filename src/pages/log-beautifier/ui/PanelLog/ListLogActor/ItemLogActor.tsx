@@ -16,14 +16,15 @@ type ItemLogActorProps = {
 const ItemLogActor = ({ actor, logColor }: ItemLogActorProps) => {
 	const updateActor = useLogStore(state => state.updateActor);
 	const isIdenticonAvatar = useOptionsStore(state => state.isIdenticonAvatar);
+	const color = actor.color ?? logColor ?? '#ffffff';
 
 	return (
 		<li
-			className={cn('flex items-center gap-2 rounded-md p-1', {
+			className={cn('hover:bg-muted flex items-center gap-2 rounded-lg px-1.5 py-1', {
 				'opacity-50': actor.isHidden,
 			})}
 		>
-			<label className={cn('relative flex-none cursor-pointer')} title='초상 바꾸기'>
+			<label className={cn('flex-none cursor-pointer')} title={`${actor.name} 초상 바꾸기`}>
 				<input
 					type='file'
 					accept='image/*'
@@ -41,10 +42,11 @@ const ItemLogActor = ({ actor, logColor }: ItemLogActorProps) => {
 				<img
 					src={resolveActorAvatar(actor, isIdenticonAvatar)}
 					alt=''
-					className={cn('bg-muted size-10 rounded-md object-cover')}
+					className={cn('bg-muted size-8 rounded-md object-cover')}
 				/>
 			</label>
 			<Input
+				variant='ghost'
 				aria-label={`${actor.name} 표시 이름`}
 				value={actor.displayName}
 				placeholder={actor.name.trim() || '이름 없음'}
@@ -53,21 +55,25 @@ const ItemLogActor = ({ actor, logColor }: ItemLogActorProps) => {
 					if (!event.target.value.trim())
 						updateActor(actor.name, { displayName: actor.name });
 				}}
-				className={cn('min-w-0 flex-1')}
+				className={cn('h-8 min-w-0 flex-1 text-sm')}
 			/>
-			<input
-				type='color'
-				aria-label={`${actor.name} 이름 색`}
+			<label
+				className={cn('relative size-4 flex-none cursor-pointer rounded-full border')}
 				title='이름 색'
-				value={actor.color ?? logColor ?? '#ffffff'}
-				onChange={event => updateActor(actor.name, { color: event.target.value })}
-				className={cn(
-					'size-8 flex-none cursor-pointer rounded-md border bg-transparent p-0.5',
-				)}
-			/>
+				// 사용자가 고른 이름 색이라 토큰이 아니다.
+				style={{ background: color }}
+			>
+				<input
+					type='color'
+					aria-label={`${actor.name} 이름 색`}
+					value={color}
+					onChange={event => updateActor(actor.name, { color: event.target.value })}
+					className={cn('sr-only')}
+				/>
+			</label>
 			<Button
 				variant='ghost'
-				size='icon-sm'
+				size='icon-xs'
 				aria-label={actor.isHidden ? `${actor.name} 보이기` : `${actor.name} 숨기기`}
 				aria-pressed={actor.isHidden}
 				onClick={() => updateActor(actor.name, { isHidden: !actor.isHidden })}

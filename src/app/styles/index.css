@@ -2,6 +2,8 @@
 @import '@kit/design-tokens/tokens.css';
 @import '@kit/design-tokens/base.css';
 @import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+@import '@fontsource/noto-serif-kr/400.css';
+@import '@fontsource/noto-serif-kr/700.css';
 @import 'tw-animate-css';
 /* Tailwind는 node_modules를 탐색하지 않으므로 @kit/ui 소스를 직접 적는다. */
 @source "../../../node_modules/@kit/ui/src";
